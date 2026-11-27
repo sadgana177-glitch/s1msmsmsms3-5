@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهندسة الرياضيات</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf2ff;--mut:#9fb6d8;--card:rgba(14,32,60,.88);--acc:#ffb703;--ok:#2ecc71;--bad:#ff6b6b;--line:#2a4a7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#0a1a33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='none' stroke='%2338b6ff' stroke-opacity='.28' stroke-width='1.5'%3E%3Cpath d='M20 90 L90 90 L55 30Z'/%3E%3Cpath d='M130 200 L200 200 L200 140Z'/%3E%3Ccircle cx='150' cy='60' r='28'/%3E%3Cpath d='M32 90 a12 12 0 0 0 -6 -10'/%3E%3C/g%3E%3Cg fill='%2338b6ff' fill-opacity='.25' font-size='20' font-family='serif'%3E%3Ctext x='160' y='120'%3E%E2%89%85%3C/text%3E%3Ctext x='15' y='170'%3E%CE%94%3C/text%3E%3Ctext x='95' y='170'%3E%CF%80%3C/text%3E%3Ctext x='185' y='45'%3E%E2%88%A0%3C/text%3E%3C/g%3E%3C/svg%3E");line-height:1.7}
+#app{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+h1{margin:.2em 0;font-size:1.9rem;text-align:center;color:var(--acc)}
+.sub{text-align:center;color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;backdrop-filter:blur(4px)}
+.btn{font:inherit;background:var(--acc);color:#1a1200;border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;margin:4px}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=text],input[type=password]{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0b1f3d;color:var(--ink);margin:6px 0}
+.icons{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.ic{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:#0b1f3d;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.ic b{font-size:1.5rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.big{text-align:center;cursor:pointer;font-size:1.25rem;padding:26px 10px}
+.big span{display:block;font-size:2.4rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs .btn{padding:6px 12px;font-size:.9rem}
+.tabs .on{outline:2px solid #fff}
+.st{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;border-top:1px dashed var(--line);padding:8px 0}
+.st i{color:#7dd3ff;font-style:normal}
+.msg{color:var(--bad);min-height:1.4em}
+.q{margin:14px 0;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.q label{display:block;padding:6px 10px;border-radius:10px;cursor:pointer}
+.q label:hover{background:#0b1f3d}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+</style></head><body>
+<div id="app"></div>
+<script id="cfg" type="application/json">{"pw":"1234"}</script>
+<script>
+let CFG;try{CFG=JSON.parse(document.getElementById('cfg').textContent)}catch(e){CFG={pw:'1234'}}
+const A=n=>String(n);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const app=document.getElementById('app');
+function fixNum(n){if(n.nodeType===3){const t=n.nodeValue.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(t!==n.nodeValue)n.nodeValue=t}else{const w=document.createTreeWalker(n,4);let x;while(x=w.nextNode())fixNum(x)}}
+new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData')fixNum(m.target);else m.addedNodes.forEach(fixNum)})}).observe(app,{childList:true,subtree:true,characterData:true});
+const GRADE='الصف الثامن 5-3';
+let isOwner=false,view='gate',mem=null;
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){if(v===undefined)return mem;mem=v}}
+const LINKS=[['💬','للاستفسارات اضغط هنا +96569943365','https://wa.me/96569943365'],['✈️','انضم إلى التليجرام لمزيد من الملفات','https://t.me/+pjyOcLAg1NY3ZTRk'],['📸','للمزيد من الاختبارات انضم إنستجرام','https://www.instagram.com/seddd.ra?avpt=MWhodWRzcWlseTE5cQ%3D%3D&utm_source=qr'],['👥','الانضمام إلى مجتمع الواتساب','https://chat.whatsapp.com/EvF5xxo70IkLfv2zuS9FWO'],['📞','اضغط هنا للتواصل','https://wa.me/201023083227']];
+function head(back){return `<h1>📐 مهندسة الرياضيات</h1><p class="sub">${GRADE} — تطابق مثلثين بزاويتين وضلع واصل بين رأسيهما</p>`+(back?`<button class="btn g" id="bk">← الرئيسية</button>`:'')}
+function gate(){view='gate';
+ app.innerHTML=head()+`<div class="card"><b>أدخل كلمة السر للدخول</b><input type="password" id="pw" placeholder="كلمة السر" autocomplete="off"><div class="msg" id="m"></div><button class="btn" id="go">دخول</button></div><div class="icons">`+LINKS.map(l=>`<a class="ic" href="${l[2]}" target="_blank" rel="noopener"><b>${l[0]}</b><span>${l[1]}</span></a>`).join('')+`</div>`;
+ const t=()=>{if(document.getElementById('pw').value.trim()===CFG.pw){ss('pw',CFG.pw);home()}else document.getElementById('m').textContent='كلمة السر غير صحيحة'};
+ document.getElementById('go').onclick=t;document.getElementById('pw').onkeydown=e=>{if(e.key==='Enter')t()};}
+function home(){view='home';
+ app.innerHTML=head()+`<div class="grid"><div class="card big" id="e"><span>🧠</span>شرح تفاعلي</div><div class="card big" id="x"><span>📝</span>الاختبار</div></div>`+(isOwner?`<div class="card"><b>🔧 لوحة المعلم</b><p class="sub" style="text-align:start">غيّر كلمة سر دخول الطلاب (الشرح والاختبار)</p><input type="text" id="np" placeholder="كلمة السر الجديدة"><button class="btn" id="sp">حفظ ونشر</button><div class="msg" id="tm"></div></div>`:'');
+ document.getElementById('e').onclick=explain;document.getElementById('x').onclick=examIntro;
+ if(isOwner)document.getElementById('sp').onclick=savePw;}
+async function savePw(){const v=document.getElementById('np').value.trim(),m=document.getElementById('tm');
+ if(v.length<3){m.textContent='اكتب كلمة سر من ٣ أحرف على الأقل';return}
+ try{const art=await window.claude.use('artifact');if(!art){m.textContent='الحفظ غير متاح لهذا الحساب';return}
+ const c=document.documentElement.cloneNode(true);c.querySelector('#cfg').textContent=JSON.stringify({pw:v}).replace(/</g,'\\u003c');c.querySelector('#app').innerHTML='';
+ m.style.color='var(--ok)';m.textContent='جارٍ الحفظ…';await art.publish('<!doctype html>\n'+c.outerHTML)}catch(e){m.style.color='var(--bad)';m.textContent='تعذر الحفظ'+(e&&e.code?': '+e.code:'')}}
+/* ===== الشرح التفاعلي ===== */
+const P=[
+{t:'استكشف',g:()=>{const a=R(3,8)*10,b=R(4,9)*10,s=R(4,9);return{given:[`أ ب = ${A(s)} سم`,`ق(∠أ) = °${A(a)}`,`ق(∠ب) = °${A(b)}`],goal:`ارسم Δ أ ب جـ ثم طابقه مع Δ س ص ع الذي فيه س ص = ${A(s)} سم، ق(∠س) = °${A(a)}، ق(∠ص) = °${A(b)}`,steps:[[`ارسم القطعة أ ب بطول ${A(s)} سم`,'الضلع الواصل بين الرأسين'],[`عند أ ارسم زاوية °${A(a)} وعند ب زاوية °${A(b)}`,'زاويتان على طرفي الضلع'],[`تلتقي الضلعان في جـ، فيكون ق(∠جـ) = °${A(180-a-b)}`,'مجموع زوايا المثلث °١٨٠'],['ينطبق Δ أ ب جـ تمامًا على Δ س ص ع','∴ Δ أ ب جـ ≅ Δ س ص ع (ز . ض . ز)']]}}},
+{t:'دورك الآن (١)',g:()=>{const a=R(3,7)*10,b=R(4,8)*10,s=R(4,9),ok=Math.random()<.5,c=ok?b:b+10;return{given:[`المثلث الأول: زاويتان °${A(a)} و °${A(b)} والضلع بينهما ${A(s)} سم`,`المثلث الثاني: زاويتان °${A(a)} و °${A(c)} والضلع بينهما ${A(s)} سم`],goal:'هل المثلثان متطابقان؟ فسّر ذلك',steps:[[`الزاوية الأولى متساوية: °${A(a)} = °${A(a)}`,'ز'],[`الضلع الواصل بين الرأسين متساوٍ: ${A(s)} سم`,'ض'],[`الزاوية الثانية: °${A(b)} و °${A(c)}`,ok?'متساويتان ✓':'غير متساويتين ✗'],[ok?'المثلثان متطابقان':'المثلثان غير متطابقين',ok?'ز . ض . ز':'شرط التطابق لم يتحقق']]}}},
+{t:'دورك الآن (٢)',g:()=>{const x=R(3,7)*10,y=R(4,8)*10,s=R(4,9);return{given:[`Δ أ ب جـ و Δ س ص ع: ق(∠ب) = ق(∠ص) = °${A(x)}`,`ق(∠جـ) = ق(∠ع) = °${A(y)}`,`ب جـ = ص ع = ${A(s)} سم`],goal:'أكمل عناصر التطابق',steps:[[`ق(∠ب) = ق(∠ص) = °${A(x)}`,'معطى'],[`ق(∠جـ) = ق(∠ع) = °${A(y)}`,'معطى'],[`ب جـ = ص ع = ${A(s)} سم`,'معطى'],['∴ Δ أ ب جـ ≅ Δ س ص ع','ز . ض . ز'],[`ق(∠أ) = ق(∠س) = °${A(180-x-y)}، أ ب ≅ س ص، أ جـ ≅ س ع`,'عناصر متناظرة في المثلثين المتطابقين']]}}},
+{t:'مثال (١)',g:()=>{const s=R(4,9),a=R(4,8)*10;return{given:[`أ و ≅ جـ و = ${A(s)} سم`,`ق(∠أ) = ق(∠جـ) = °${A(a)}`,'أ جـ و ب د يتقاطعان في و'],goal:'أثبت أن Δ أ ب و ≅ Δ جـ د و',steps:[[`ق(∠أ) = ق(∠جـ) = °${A(a)}`,'معطى'],[`أ و = جـ و = ${A(s)} سم`,'معطى'],['ق(∠أ و ب) = ق(∠جـ و د)','بالتقابل بالرأس'],['∴ Δ أ ب و ≅ Δ جـ د و','ز . ض . ز']]}}},
+{t:'مثال (٢)',g:()=>{const s=R(3,8),a=R(3,6)*10,b=R(3,6)*10+5;return{given:[`ب د = جـ هـ = ${A(s)} سم`,`ق(∠أ د ب) = ق(∠أ هـ جـ) = °${A(a)}`,`ق(∠ب أ د) = ق(∠جـ أ هـ) = °${A(b)}`],goal:'أثبت أن Δ أ ب د ≅ Δ أ جـ هـ',steps:[[`ب د = جـ هـ = ${A(s)} سم`,'معطى'],[`ق(∠أ د ب) = ق(∠أ هـ جـ) = °${A(a)}`,'معطى'],[`ق(∠ب) = ق(∠جـ) = °${A(180-a-b)}`,'مجموع قياسات زوايا المثلث °١٨٠ والزاويتان الأخريان متساويتان'],['∴ Δ أ ب د ≅ Δ أ جـ هـ','ز . ض . ز']]}}},
+{t:'تمرين ١',g:()=>{const x=R(2,4)*10,y=R(4,8)*10;return{given:[`جـ ب ينصّف الزاويتين جـ و ب`,`ق(∠أ ب جـ) = ق(∠د ب جـ) = °${A(x)}`,`ق(∠أ جـ ب) = ق(∠د جـ ب) = °${A(y)}`],goal:'(١) أثبت أن Δ أ جـ ب ≅ Δ د جـ ب  (٢) برهن أن أ جـ = د جـ',steps:[[`ق(∠أ ب جـ) = ق(∠د ب جـ) = °${A(x)}`,'ب جـ ينصّف الزاوية ب'],['ب جـ ضلع مشترك','ض'],[`ق(∠أ جـ ب) = ق(∠د جـ ب) = °${A(y)}`,'ب جـ ينصّف الزاوية جـ'],['∴ Δ أ جـ ب ≅ Δ د جـ ب','ز . ض . ز'],['∴ أ جـ = د جـ','أضلاع متناظرة في مثلثين متطابقين']]}}},
+{t:'تمرين ٢',g:()=>{const x=R(3,7)*10,y=R(3,7)*10+5;return{given:['أ ب جـ د متوازي أضلاع، القطر أ جـ',`ق(∠ب أ جـ) = °${A(x)}`,`ق(∠ب جـ أ) = °${A(y)}`],goal:'أثبت أن Δ أ ب جـ ≅ Δ جـ د أ',steps:[[`ق(∠ب أ جـ) = ق(∠د جـ أ) = °${A(x)}`,'تبادل، لأن أ ب ∥ د جـ'],['أ جـ ضلع مشترك','ض'],[`ق(∠ب جـ أ) = ق(∠د أ جـ) = °${A(y)}`,'تبادل، لأن أ د ∥ ب جـ'],['∴ Δ أ ب جـ ≅ Δ جـ د أ','ز . ض . ز']]}}},
+{t:'تمرين ٣',g:()=>{const x=R(4,7)*10,y=R(5,8)*10,s=R(4,9);return{given:[`ق(∠ب أ و) = ق(∠جـ د و) = °${A(x)}`,`أ ب = د جـ = ${A(s)} سم`,`ق(∠أ و ب) = ق(∠د و جـ) = °${A(y)}`],goal:'(١) Δ أ ب و ≅ Δ د جـ و  (٢) و منتصف ب جـ',steps:[[`ق(∠ب أ و) = ق(∠جـ د و) = °${A(x)}`,'معطى'],[`ق(∠أ و ب) = ق(∠د و جـ) = °${A(y)}`,'معطى'],[`ق(∠ب) = ق(∠جـ) = °${A(180-x-y)}`,'الزاوية الثالثة في المثلثين'],[`أ ب = د جـ = ${A(s)} سم (واصل بين زاويتين)`,'معطى'],['∴ Δ أ ب و ≅ Δ د جـ و','ز . ض . ز'],['∴ ب و = جـ و، أي أن و منتصف ب جـ','أضلاع متناظرة']]}}}
+];
+function explain(i=0,p){view='ex';const d=p||P[i].g();let shown=0;
+ app.innerHTML=head(1)+`<div class="tabs">`+P.map((o,k)=>`<button class="btn g${k===i?' on':''}" data-k="${k}">${o.t}</button>`).join('')+`</div><div class="card"><b>المعطيات</b><ul>`+d.given.map(g=>`<li>${g}</li>`).join('')+`</ul><b>المطلوب:</b> ${d.goal}</div><div class="card"><b>البرهان</b><div id="s"></div><div style="margin-top:10px"><button class="btn" id="nx">الخطوة التالية</button><button class="btn g" id="al">إظهار الكل</button><button class="btn g" id="nw">🔄 مسألة بأرقام جديدة</button></div></div>`;
+ document.getElementById('bk').onclick=home;
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>explain(+b.dataset.k));
+ const box=document.getElementById('s'),nx=document.getElementById('nx');
+ const more=()=>{if(shown>=d.steps.length)return;const r=d.steps[shown];const e=document.createElement('div');e.className='st';const a=document.createElement('span');a.textContent=`(${A(shown+1)}) `+r[0];const b=document.createElement('i');b.textContent='('+r[1]+')';e.append(a,b);box.append(e);shown++;if(shown>=d.steps.length)nx.disabled=true};
+ nx.onclick=more;document.getElementById('al').onclick=()=>{while(shown<d.steps.length)more()};document.getElementById('nw').onclick=()=>explain(i);more();}
+/* ===== الاختبار ===== */
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const QS=[
+()=>{const a=R(3,7)*10,b=R(4,8)*10,s=R(4,9);return{q:`في Δ أ ب جـ و Δ س ص ع: ق(∠أ) = ق(∠س) = °${A(a)}، ق(∠ب) = ق(∠ص) = °${A(b)}، أ ب = س ص = ${A(s)} سم. ما حالة التطابق؟`,o:['ز . ض . ز','ض . ض . ض','ض . ز . ض','لا يتطابقان'],c:0}},
+()=>{const a=R(3,7)*10,b=R(3,7)*10+5,t=180-a-b;return{q:`مثلث فيه زاويتان °${A(a)} و °${A(b)}. ما قياس الزاوية الثالثة؟`,o:[`°${A(t)}`,`°${A(a+b)}`,`°${A(180-a)}`,`°${A(180-b)}`],c:0}},
+()=>{const a=R(3,6)*10,b=R(3,6)*10+5;return{q:`مثلثان فيهما زاويتان °${A(a)} و °${A(b)} في كل منهما، والضلع المساوي في أحدهما واصل بين الزاويتين، وفي الآخر واصل بين إحداهما والثالثة. هل يتطابقان؟`,o:['نعم، فالزاوية الثالثة متساوية فتتحقق ز . ض . ز','لا، لأن ض . ض . ز لا تكفي','لا يمكن الحكم أبدًا','نعم، لأن الأضلاع كلها متساوية'],c:0}},
+()=>{const a=R(3,7)*10,b=R(3,7)*10+5;return{q:`مثلثان زواياهما °${A(a)} و °${A(b)} و °${A(180-a-b)} لكل منهما. هل يتطابقان بالضرورة؟`,o:['ليس بالضرورة، فقد يختلف حجمهما','نعم دائمًا','لا يتطابقان أبدًا','نعم إذا كانا قائمين'],c:0}},
+()=>{const x=R(3,8)*10;return{q:`Δ أ ب جـ ≅ Δ س ص ع وكان ق(∠ب) = °${A(x)}. ما ق(∠ص)؟`,o:[`°${A(x)}`,`°${A(180-x)}`,`°${A(x+10)}`,`°${A(x-10)}`],c:0}},
+()=>{const x=R(3,8)*10;return{q:`مستقيمان يتقاطعان في و، وكان ق(∠أ و ب) = °${A(x)}. ما ق(∠جـ و د) المقابلة لها بالرأس؟`,o:[`°${A(x)}`,`°${A(180-x)}`,'°٩٠',`°${A(360-x)}`],c:0}},
+()=>{const x=R(3,7)*10;return{q:`أ ب جـ د متوازي أضلاع وقطره أ جـ، وكان ق(∠ب أ جـ) = °${A(x)}. ما ق(∠د جـ أ)؟`,o:[`°${A(x)}`,`°${A(180-x)}`,'°٩٠',`°${A(2*x)}`],c:0}}
+];
+let ex=null,nm='';
+function examIntro(){view='xi';
+ app.innerHTML=head(1)+`<div class="card"><b>قبل أن تبدأ اكتب اسمك الكامل (إجباري)</b><input type="text" id="nm" placeholder="اسم الطالب" value="${''}"><div class="msg" id="m"></div><button class="btn" id="st">ابدأ الاختبار</button><div id="cf"></div></div>`;
+ document.getElementById('bk').onclick=home;
+ document.getElementById('st').onclick=()=>{const v=document.getElementById('nm').value.trim(),m=document.getElementById('m');
+  if(v.length<3){m.textContent='يجب كتابة اسم الطالب أولًا (٣ أحرف على الأقل)';return}
+  m.textContent='';const cf=document.getElementById('cf');cf.innerHTML='<p>هل هذا اسمك الصحيح؟ <b id="nn"></b></p><button class="btn" id="y">نعم، ابدأ</button><button class="btn g" id="n">تعديل</button>';
+  document.getElementById('nn').textContent=v;document.getElementById('n').onclick=()=>{cf.innerHTML=''};document.getElementById('y').onclick=()=>{nm=v;exam()}}}
+function exam(){view='xm';ex=QS.map(f=>{const q=f();const o=q.o.map((t,k)=>({t,k}));return{q:q.q,o:sh(o),c:0}});
+ app.innerHTML=head()+`<div class="card"><b>الطالب: <span id="who"></span></b><div id="qs"></div><div class="msg" id="m"></div><button class="btn" id="fin">تسليم الاختبار</button></div>`;
+ document.getElementById('who').textContent=nm;const qs=document.getElementById('qs');
+ ex.forEach((q,i)=>{const d=document.createElement('div');d.className='q';const h=document.createElement('div');h.textContent=`${A(i+1)}) `+q.q;d.append(h);
+  q.o.forEach(o=>{const l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name='q'+i;r.value=o.k;l.append(r,' '+o.t);d.append(l)});qs.append(d)});
+ document.getElementById('fin').onclick=()=>{let sc=0,miss=0;ex.forEach((q,i)=>{const r=app.querySelector(`input[name=q${i}]:checked`);q.a=r?+r.value:-1;if(q.a<0)miss++;if(q.a===0)sc++});
+  if(miss){document.getElementById('m').textContent=`باقي ${A(miss)} سؤال بدون إجابة`;return}
+  result(sc)}}
+function result(sc){view='xr';const n=ex.length;
+ app.innerHTML=head()+`<div class="card"><h2 style="margin:0">نتيجتك: <span id="sc"></span></h2><p id="who"></p><div id="rv"></div><a class="btn" id="wa" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">📤 إرسال نتيجتي للمعلم عبر واتساب</a><button class="btn g" id="ag">اختبار جديد</button><button class="btn g" id="hm">الرئيسية</button></div>`;
+ document.getElementById('sc').textContent=`${A(sc)} من ${A(n)}`;document.getElementById('who').textContent='الطالب: '+nm;
+ const rv=document.getElementById('rv');ex.forEach((q,i)=>{const d=document.createElement('div');d.className='q '+(q.a===0?'ok':'no');const right=q.o.find(o=>o.k===0).t;d.textContent=`${A(i+1)}) `+(q.a===0?'✔ صحيحة':'✘ خاطئة — الإجابة الصحيحة: '+right);rv.append(d)});
+ document.getElementById('wa').href='https://wa.me/201023083227?text='+encodeURIComponent(`الاسم: ${nm}\n${GRADE} — اختبار تطابق مثلثين (ز . ض . ز)\nالنتيجة: ${A(sc)} من ${A(n)}`);
+ document.getElementById('ag').onclick=examIntro;document.getElementById('hm').onclick=home}
+/* ===== البداية ===== */
+if(ss('pw')===CFG.pw)home();else gate();
+(async()=>{try{const u=await window.claude.use('user');isOwner=u?await u.isOwner():false;if(isOwner&&view==='home')home()}catch(e){}})();
+</script></body></html>
